@@ -1,0 +1,6 @@
+node.db
+node.db-shm
+node.db-wal
+node_modules/
+.env
+npm-debug.log*

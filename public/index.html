@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEC Dynamic Admission Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="brand-mark">MEC</div>
+      <p class="eyebrow">Secure institutional portal</p>
+      <h1>MEC Dynamic Admission Manager</h1>
+      <form id="login-form">
+        <label>Username<input id="username" value="admin" autocomplete="username"></label>
+        <label>Password<input id="password" type="password" value="admin123" autocomplete="current-password"></label>
+        <button class="primary" type="submit">Sign in</button>
+      </form>
+      <div class="demo-logins">
+        <button data-user="admin" data-pass="admin123">Administrator</button>
+        <button data-user="committee" data-pass="committee123">Committee</button>
+        <button data-user="operator" data-pass="operator123">Data Operator</button>
+      </div>
+      <p id="login-error" class="error"></p>
+    </div>
+  </div>
+
+  <div id="app" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand"><div class="brand-mark small">MEC</div><div><strong>MEC Admissions</strong><span>Kerala</span></div></div>
+      <nav id="nav">
+        <button class="nav-item active" data-view="dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></button>
+        <button class="nav-item" data-view="students"><i data-lucide="users"></i><span>Students</span></button>
+        <button class="nav-item" data-view="seats"><i data-lucide="grid-3x3"></i><span>Seat Matrix</span></button>
+        <button class="nav-item" data-view="vacancies"><i data-lucide="refresh-cw"></i><span>Vacancies</span></button>
+        <button class="nav-item" data-view="spot"><i data-lucide="calendar-clock"></i><span>Spot Admissions</span></button>
+        <button class="nav-item" data-view="proposals"><i data-lucide="git-pull-request-arrow"></i><span>Reallocations</span></button>
+        <button class="nav-item" data-view="reports"><i data-lucide="file-bar-chart"></i><span>Reports</span></button>
+        <button class="nav-item" data-view="audit"><i data-lucide="history"></i><span>Audit Trail</span></button>
+      </nav>
+      <div class="sidebar-footer"><div class="avatar" id="avatar">A</div><div><strong id="user-name">Administrator</strong><span id="user-role">Administrator</span></div></div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <button id="menu-toggle" class="icon-button"><i data-lucide="menu"></i></button>
+        <div><p id="page-kicker">Admission overview</p><h1 id="page-title">Dashboard</h1></div>
+        <div class="top-actions">
+          <span class="dummy-badge">DUMMY DATA</span>
+          <button id="logout" class="icon-button" title="Sign out"><i data-lucide="log-out"></i></button>
+        </div>
+      </header>
+      <section id="view" class="content"></section>
+    </main>
+  </div>
+
+  <dialog id="student-dialog">
+    <form id="student-form" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">Candidate record</p><h2>Register Student</h2></div><button type="button" class="icon-button" data-close-dialog><i data-lucide="x"></i></button></div>
+      <div class="form-grid">
+        <label>Application ID<input name="application_id" required></label>
+        <label>KEAM Application Number<input name="keam_application_number"></label>
+        <label>Student Name<input name="name" required></label>
+        <label>KEAM Rank<input name="keam_rank" type="number"></label>
+        <label>Date of Birth<input name="date_of_birth" type="date"></label>
+        <label>Contact Number<input name="contact_number"></label>
+        <label>Email<input name="email" type="email"></label>
+        <label>Category<input name="category"></label>
+        <label>Reservation Category<select name="reservation_category"><option>General</option><option>Ezhava</option><option>Muslim</option><option>Latin Catholic</option><option>Dheevara</option><option>Viswakarma</option></select></label>
+        <label>Admission Type<select name="admission_type"><option>KEAM General Merit</option><option>Ezhava</option><option>Muslim</option><option>Latin Catholic</option><option>Management Quota</option><option>Viswakarma</option></select></label>
+        <label>Status<select name="status"><option>Registered</option><option>Admitted</option><option>Withdrawn</option></select></label>
+        <label>Seat Category<input name="current_seat_category"></label>
+        <label>Preferred Branch<input name="preferred_branch"></label>
+        <label>Course<select name="course"><option>Computer Science</option><option>Electronics</option><option>Electrical</option><option>Mechanical</option><option>Civil</option></select></label>
+        <label>Admission Date<input name="admission_date" type="date"></label>
+        <label>Spot Participation<select name="spot_participation"><option value="0">No</option><option value="1">Yes</option></select></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="secondary" data-close-dialog>Cancel</button><button type="submit" class="primary">Save Student</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="withdraw-dialog">
+    <form id="withdraw-form" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">Dynamic vacancy</p><h2>Record Withdrawal</h2></div><button type="button" class="icon-button" data-close-withdraw><i data-lucide="x"></i></button></div>
+      <div class="form-grid">
+        <label>Student<select id="withdraw-student" name="student_id" required></select></label>
+        <label>Withdrawal Date<input name="withdrawal_date" type="date" required></label>
+        <label class="full">Reason<textarea name="reason" required></textarea></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="secondary" data-close-withdraw>Cancel</button><button type="submit" class="danger">Record Withdrawal</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
